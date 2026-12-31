@@ -16,7 +16,7 @@ from exp_config import ExperimentConfig
 
 DEFAULT_CHAT_URL = os.getenv("CHAT_URL", "https://api.siliconflow.cn/v1/chat/completions")
 DEFAULT_CHAT_MODEL = os.getenv("CHAT_MODEL", "Qwen/Qwen2.5-7B-Instruct")
-DEFAULT_API_KEY = "sk-owpvsumadfmgklabdqoyyesnagsjzofcbrhfgowzoxuuifth"
+DEFAULT_API_KEY = os.getenv("SILICONFLOW_API_KEY", "").strip()
 
 
 class ExperimentContext:
@@ -60,7 +60,7 @@ class LLMClient:
 
     def chat(self, user_prompt: str, temperature: float = 0.1, system_prompt: Optional[str] = None) -> str:
         if not self.api_key:
-            raise RuntimeError("未设置 SILICONFLOW_API_KEY / API_KEY 环境变量")
+            raise RuntimeError("未检测到 SILICONFLOW_API_KEY 环境变量，请先设置，方法见 README。")
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",

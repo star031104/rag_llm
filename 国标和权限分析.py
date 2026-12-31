@@ -23,8 +23,8 @@ SEMANTIC_CACHE_FILE = BASE_DIR / "dataset" / "权限语义缓存" / "semantic_ca
 OUTPUT_ROOT_DIR = BASE_DIR / "output"
 OUTPUT_ROOT_DIR.mkdir(parents=True, exist_ok=True)
 
-# 建议优先使用环境变量
-SILICONFLOW_API_KEY = "sk-qjwifjustybrcyhbxvkembfapyjbtzsdlnwssphjtsxyetcp"
+# 从环境变量读取，不要把 Key 写进代码
+SILICONFLOW_API_KEY = os.getenv("SILICONFLOW_API_KEY", "").strip()
 CHAT_MODEL = os.getenv("CHAT_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 CHAT_URL = os.getenv("CHAT_URL", "https://api.siliconflow.cn/v1/chat/completions")
 
@@ -252,6 +252,8 @@ def build_permission_semantic_prompt(permission_name: str, permission_desc_en: s
 
 
 def call_llm(system_prompt: str, user_prompt: str, temperature: float = 0.2) -> str:
+    if not SILICONFLOW_API_KEY:
+        raise RuntimeError("未检测到 SILICONFLOW_API_KEY 环境变量，请先设置，方法见 README。")
     headers = {
         "Authorization": f"Bearer {SILICONFLOW_API_KEY}",
         "Content-Type": "application/json",

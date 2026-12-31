@@ -17,7 +17,7 @@ from urllib3.util.retry import Retry
 # =========================
 # 基础配置
 # =========================
-SILICONFLOW_TOKEN = "sk-owpvsumadfmgklabdqoyyesnagsjzofcbrhfgowzoxuuifth"
+SILICONFLOW_TOKEN = os.getenv("SILICONFLOW_API_KEY", "").strip()
 EMBED_URL = os.getenv("EMBED_URL", "https://api.siliconflow.cn/v1/embeddings").strip()
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-m3").strip()
 FORCE_DIMENSIONS = None

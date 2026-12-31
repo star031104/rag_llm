@@ -42,7 +42,7 @@ from tqdm import tqdm
 # =========================
 
 DEFAULT_EMBED_URL = "https://api.siliconflow.cn/v1/embeddings"
-DEFAULT_API_KEY = "sk-owpvsumadfmgklabdqoyyesnagsjzofcbrhfgowzoxuuifth"
+DEFAULT_API_KEY = os.getenv("SILICONFLOW_API_KEY", "").strip()
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_BASE_DIR = SCRIPT_DIR
@@ -212,10 +212,7 @@ def call_embedding_api(
     max_retry: int = 5,
 ) -> List[List[float]]:
     if not api_key:
-        raise ValueError(
-            "未检测到 SILICONFLOW_API_KEY。请先设置环境变量，"
-            "或直接在代码里写入 DEFAULT_API_KEY。"
-        )
+        raise RuntimeError("未检测到 SILICONFLOW_API_KEY 环境变量，请先设置，方法见 README。")
 
     headers = {
         "Authorization": f"Bearer {api_key}",

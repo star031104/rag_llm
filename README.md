@@ -112,6 +112,22 @@
 
 ---
 ## 5. 推荐运行流程
+### 开始之前：设置 API Key
+
+脚本从环境变量 `SILICONFLOW_API_KEY` 读取硅基流动的 Key，可以在[密钥管理页](https://cloud.siliconflow.cn/account/ak)新建。请不要把 Key 写进代码。
+
+Windows（PowerShell），设置后要重新打开终端：
+
+```powershell
+setx SILICONFLOW_API_KEY "你的 Key"
+```
+
+Linux / macOS，只在当前终端里有效：
+
+```bash
+export SILICONFLOW_API_KEY="你的 Key"
+```
+
 ### 第一步：构建标准知识库
 
 #### 1）可选：渲染 PDF
@@ -296,28 +312,17 @@ python 评估/消融实验/run_ablation_suite.py --base_dir . --mode all_with_ba
 
 ## 18. 当前代码中值得注意的问题
 
-### 8.1 API Key 硬编码
-多个脚本中直接写入了 `SILICONFLOW_TOKEN` / `API_KEY`。这在实际项目中存在明显安全风险，建议统一改为环境变量读取：
-
-```python
-SILICONFLOW_API_KEY = os.getenv("SILICONFLOW_API_KEY", "")
-```
-
-```bash
-export SILICONFLOW_API_KEY=your_key
-```
-
-### 8.2 依赖声明不完整
+### 8.1 依赖声明不完整
 部分脚本依赖 `pandas`、`matplotlib`、`scikit-learn`、`PyMuPDF` 等库，但 `requirements.txt` 中未完全列出，建议补齐。
 
-### 8.3 路径与配置分散
+### 8.2 路径与配置分散
 当前不少路径和模型名直接写在脚本顶部。后续建议：
 
 - 将路径配置统一放在 `config.yaml` 或 `.env` 中；
 - 将模型选择、topk、阈值等实验超参数集中管理；
 - 避免多个脚本内维护重复常量。
 
-### 8.4 模块复用性可进一步提升
+### 8.3 模块复用性可进一步提升
 项目已具备一定模块化基础，但仍有多个脚本中存在：
 
 - 重复的 LLM 调用逻辑
@@ -335,7 +340,7 @@ utils/
   report_utils.py
 ```
 
-### 8.5 面向部署的接口层仍较弱
+### 8.4 面向部署的接口层仍较弱
 当前项目主要以批处理脚本为主，更适合作为毕业设计原型和实验系统。若后续想扩展为演示系统，可新增：
 
 - FastAPI 后端
@@ -349,6 +354,8 @@ utils/
 # 1. 安装依赖
 pip install -r requirements.txt
 pip install pandas scikit-learn matplotlib pymupdf urllib3
+
+# 运行前先设置 SILICONFLOW_API_KEY，见第 5 节
 
 # 2. 构建知识库
 python json文本清洗.py

@@ -30,7 +30,7 @@ OUTPUT_ROOT_DIR = BASE_DIR / "output"
 OUTPUT_ROOT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ===================== LLM 配置 =====================
-API_KEY = "sk-owpvsumadfmgklabdqoyyesnagsjzofcbrhfgowzoxuuifth"
+API_KEY = os.getenv("SILICONFLOW_API_KEY", "").strip()
 CHAT_URL = os.getenv("CHAT_URL", "https://api.siliconflow.cn/v1/chat/completions")
 CHAT_MODEL = os.getenv("CHAT_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 
@@ -123,6 +123,8 @@ def load_policy_text(path: Path) -> str:
 
 
 def call_llm(prompt: str) -> str:
+    if not API_KEY:
+        raise RuntimeError("未检测到 SILICONFLOW_API_KEY 环境变量，请先设置，方法见 README。")
     payload = {
         "model": CHAT_MODEL,
         "messages": [

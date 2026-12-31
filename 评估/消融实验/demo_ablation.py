@@ -15,7 +15,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 
-SILICONFLOW_TOKEN = "sk-owpvsumadfmgklabdqoyyesnagsjzofcbrhfgowzoxuuifth"
+SILICONFLOW_TOKEN = os.getenv("SILICONFLOW_API_KEY", "").strip()
 EMBED_URL = os.getenv("EMBED_URL", "https://api.siliconflow.cn/v1/embeddings").strip()
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-m3").strip()
 STORE_DIR = os.getenv("RAG_STORE_DIR", "rag_store_baseline")
@@ -57,7 +57,7 @@ SESSION = build_session()
 
 def ensure_token() -> None:
     if not SILICONFLOW_TOKEN:
-        raise RuntimeError("未检测到 SILICONFLOW_API_KEY / API_KEY 环境变量")
+        raise RuntimeError("未检测到 SILICONFLOW_API_KEY 环境变量，请先设置，方法见 README。")
 
 
 def load_idmap(path: str) -> Dict[int, str]:

@@ -17,7 +17,7 @@ from openai import OpenAI
 BASE_DIR = Path(__file__).resolve().parent
 os.chdir(BASE_DIR)  # 保持相对路径稳定，避免 faiss 在 Windows 中文绝对路径下抽风
 
-SILICONFLOW_API_KEY = "sk-owpvsumadfmgklabdqoyyesnagsjzofcbrhfgowzoxuuifth"
+SILICONFLOW_API_KEY = os.getenv("SILICONFLOW_API_KEY", "").strip()
 CHAT_MODEL = "Qwen/Qwen2.5-7B-Instruct"
 EMBED_MODEL = "BAAI/bge-m3"
 
@@ -846,8 +846,8 @@ def process_one_app(
 # 主流程
 # =========================
 def main():
-    if not SILICONFLOW_API_KEY or "把你的key" in SILICONFLOW_API_KEY:
-        raise ValueError("请在代码开头把 SILICONFLOW_API_KEY 填成你的真实 key")
+    if not SILICONFLOW_API_KEY:
+        raise RuntimeError("未检测到 SILICONFLOW_API_KEY 环境变量，请先设置，方法见 README。")
 
     if not INTRO_DIR.exists():
         raise FileNotFoundError(f"未找到应用简介目录：{INTRO_DIR}")

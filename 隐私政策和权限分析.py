@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from collections import defaultdict
@@ -29,7 +30,7 @@ import requests
 # 基础配置
 # =========================
 
-SILICONFLOW_API_KEY = "sk-owpvsumadfmgklabdqoyyesnagsjzofcbrhfgowzoxuuifth"
+SILICONFLOW_API_KEY = os.getenv("SILICONFLOW_API_KEY", "").strip()
 CHAT_MODEL = "Qwen/Qwen2.5-7B-Instruct"
 CHAT_URL = "https://api.siliconflow.cn/v1/chat/completions"
 
@@ -211,6 +212,8 @@ def normalize_evidence_list(value: Any) -> List[str]:
 
 
 def call_llm(prompt: str, temperature: float = 0.1) -> str:
+    if not SILICONFLOW_API_KEY:
+        raise RuntimeError("未检测到 SILICONFLOW_API_KEY 环境变量，请先设置，方法见 README。")
     headers = {
         "Authorization": f"Bearer {SILICONFLOW_API_KEY}",
         "Content-Type": "application/json",

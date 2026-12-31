@@ -10,7 +10,7 @@ import faiss
 from tqdm import tqdm
 
 
-SILICONFLOW_TOKEN = "sk-owpvsumadfmgklabdqoyyesnagsjzofcbrhfgowzoxuuifth"
+SILICONFLOW_TOKEN = os.getenv("SILICONFLOW_API_KEY", "").strip()
 EMBED_URL = "https://api.siliconflow.cn/v1/embeddings"
 EMBED_MODEL = "BAAI/bge-m3"
 FORCE_DIMENSIONS = None
@@ -89,6 +89,8 @@ def l2_normalize(mat: np.ndarray) -> np.ndarray:
 
 
 def embed_texts(texts: List[str]) -> np.ndarray:
+    if not SILICONFLOW_TOKEN:
+        raise RuntimeError("未检测到 SILICONFLOW_API_KEY 环境变量，请先设置，方法见 README。")
     headers = {
         "Authorization": f"Bearer {SILICONFLOW_TOKEN}",
         "Content-Type": "application/json",
